@@ -178,10 +178,11 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function handle_new_user();
 
--- Screening -> risk + notify doctor + red-alert referral/bpo
-create or replace function on_screening_insert() returns trigger
-language plpgsql security definer set search_path = public as $$
-declare lvl risk_level := 'normal'; pname text;
+-- Screening: risk in BEFORE (modifies row), notifications + referral in AFTER
+-- (the screening row must exist before referrals can FK-reference it).
+create or replace function screening_set_risk() returns trigger
+language plpgsql set search_path = public as $$
+declare lvl risk_level := 'normal';
 begin
   if (new.bp_sys >= 180 or new.bp_dia >= 110 or new.spo2 < 90
       or new.pulse >= 120 or new.pulse <= 45 or new.temp_c >= 39.5
@@ -190,30 +191,37 @@ begin
       or new.temp_c >= 38 or new.blood_sugar >= 200) then lvl := 'elevated';
   end if;
   new.risk := lvl;
+  return new;
+end $$;
+
+create or replace function screening_after_insert() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare pname text;
+begin
   select full_name into pname from patients where id = new.patient_id;
-
   insert into notifications (role_target, centre_id, patient_id, type, title, body, data, channels)
-  values ('doctor', new.centre_id, new.patient_id, 'screening',
-    'New screening recorded',
-    coalesce(pname,'A patient') || ' completed a screening (' || lvl || ').',
-    jsonb_build_object('screening_id',new.id,'patient_id',new.patient_id,'risk',lvl),
-    case when lvl='red' then '{inapp,sms}'::text[] else '{inapp}'::text[] end);
-
-  if lvl = 'red' then
+  values ('doctor', new.centre_id, new.patient_id, 'screening', 'New screening recorded',
+    coalesce(pname,'A patient') || ' completed a screening (' || new.risk || ').',
+    jsonb_build_object('screening_id',new.id,'patient_id',new.patient_id,'risk',new.risk),
+    case when new.risk='red' then '{inapp,sms}'::text[] else '{inapp}'::text[] end);
+  if new.risk = 'red' then
     insert into referrals (patient_id, screening_id, from_centre, reason)
     values (new.patient_id, new.id, new.centre_id, 'Red alert from screening');
     insert into notifications (role_target, patient_id, type, title, body, data, channels)
-    values ('bpo', new.patient_id, 'red_alert',
-      'RED ALERT — patient needs follow-up',
+    values ('bpo', new.patient_id, 'red_alert', 'RED ALERT — patient needs follow-up',
       coalesce(pname,'A patient') || ' has critical vitals. Contact ASHA/patient.',
       jsonb_build_object('screening_id',new.id,'patient_id',new.patient_id),
       '{inapp,sms,call}'::text[]);
   end if;
-  return new;
+  return null;
 end $$;
 drop trigger if exists trg_screening_insert on screenings;
-create trigger trg_screening_insert before insert on screenings
-  for each row execute function on_screening_insert();
+drop trigger if exists trg_screening_risk on screenings;
+drop trigger if exists trg_screening_after on screenings;
+create trigger trg_screening_risk before insert on screenings
+  for each row execute function screening_set_risk();
+create trigger trg_screening_after after insert on screenings
+  for each row execute function screening_after_insert();
 
 -- Prescription -> notify patient + pharmacy/lab orders + notify them
 create or replace function on_prescription_insert() returns trigger
@@ -343,5 +351,14 @@ create policy notif_sel on notifications for select to authenticated
 create policy notif_upd on notifications for update to authenticated
   using (recipient_id = auth.uid() or role_target = my_role()
     or (patient_id is not null and owns_patient(patient_id))) with check (true);
+
+-- ============================================================
+-- Grants (RLS still governs row access; roles need table privileges)
+-- ============================================================
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+alter default privileges in schema public
+  grant select, insert, update, delete on tables to anon, authenticated;
 
 alter publication supabase_realtime add table notifications;
