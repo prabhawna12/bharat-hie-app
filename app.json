@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bharat HIE",
     "slug": "bharat-hie-app",
-    "owner": "bhawee",
+    "owner": "bhawees-team",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -29,7 +29,7 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "06082bd1-6e03-4a84-9c85-705442d25010"
+        "projectId": "c3659b84-02ba-4a5f-9040-284f66a5adca"
       }
     }
   }
