@@ -39,6 +39,7 @@ create table profiles (
   full_name text, phone text, email text,
   centre_id uuid references centres(id),
   gov_lvl gov_level, gov_area text, district text, state text,
+  meta jsonb not null default '{}'::jsonb,   -- role-specific fields (license no, pharmacy id, ABHA, etc.)
   created_at timestamptz not null default now()
 );
 
@@ -160,9 +161,10 @@ language plpgsql security definer set search_path = public as $$
 declare rl user_role;
 begin
   rl := coalesce((new.raw_user_meta_data->>'role')::user_role, 'patient');
-  insert into public.profiles (id, role, full_name, phone, email)
+  insert into public.profiles (id, role, full_name, phone, email, meta)
   values (new.id, rl, new.raw_user_meta_data->>'full_name',
-          coalesce(new.phone, new.raw_user_meta_data->>'phone'), new.email)
+          coalesce(new.phone, new.raw_user_meta_data->>'phone'), new.email,
+          coalesce(new.raw_user_meta_data->'meta','{}'::jsonb))
   on conflict (id) do nothing;
 
   if coalesce(new.phone, new.raw_user_meta_data->>'phone') is not null then
