@@ -30,8 +30,8 @@ const DAYS_AHEAD = 7; // schedule a week; refreshed every time the app opens
 
 // ---- Rotating pool of health + lifestyle tips ----
 export const TIPS = [
-  { t: '💧 Start with water', b: 'Ek glass paani piyo — raat bhar ke baad body ko hydration chahiye. Aim: 8 glasses today.' },
-  { t: '🚶 Move for 30', b: 'A brisk 30-minute walk lowers BP and lifts your mood. Chhoti walk abhi ho jaye?' },
+  { t: '💧 Start with water', b: 'Begin with a glass of water — your body needs hydration after a night\'s rest. Aim: 8 glasses today.' },
+  { t: '🚶 Move for 30', b: 'A brisk 30-minute walk lowers BP and lifts your mood. How about a short walk now?' },
   { t: '🥗 Half your plate', b: 'Make half your plate vegetables and fruit at the next meal. Colour = nutrients.' },
   { t: '😴 Wind down tonight', b: '7–8 hours of sleep protects your heart and memory. Screen off 30 min before bed.' },
   { t: '🧘 Breathe for a minute', b: 'Inhale 4s, hold 4s, exhale 6s — repeat 5 times. Instant calm, zero cost.' },
@@ -52,7 +52,7 @@ export const TIPS = [
   { t: '💊 Take meds on time', b: 'On regular medicines? A fixed daily time keeps BP and sugar steady.' },
   { t: '🧼 Wash your hands', b: '20 seconds with soap before meals keeps infections away. Simple, powerful.' },
   { t: '🏃 Take the stairs', b: 'Skip the lift once today. Stairs are a free mini-workout for legs and heart.' },
-  { t: '🥤 Cut the sugary drinks', b: 'One cola can hide 7 spoons of sugar. Choose water, nimbu paani or chaas.' },
+  { t: '🥤 Cut the sugary drinks', b: 'One cola can hide 7 spoons of sugar. Choose water, lemon water or buttermilk.' },
   { t: '🧘‍♀️ Posture check', b: 'Shoulders back, screen at eye level, feet flat. Fix it now for a pain-free back.' },
   { t: '🌿 Breathe fresh air', b: 'Step outside for 5 minutes. A little green and fresh air resets your mind.' },
   { t: '📞 Check on someone', b: 'Call a parent or friend today. Connection is medicine for the mind.' },

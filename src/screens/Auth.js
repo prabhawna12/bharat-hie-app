@@ -22,12 +22,12 @@ export default function Auth() {
     if (mode === 'login') {
       res = await signInEmail({ email: email.trim(), password });
     } else {
-      if (!fullName.trim()) { setBusy(false); return setMsg({ e: 'Naam zaroori hai' }); }
+      if (!fullName.trim()) { setBusy(false); return setMsg({ e: 'Name is required' }); }
       res = await signUpEmail({ email: email.trim(), password, full_name: fullName.trim(), role, phone: phone.trim() });
     }
     setBusy(false);
     if (res?.error) setMsg({ e: res.error });
-    else if (mode === 'register') setMsg({ ok: 'Account ban gaya! Ab usi email/password se Login karein.' });
+    else if (mode === 'register') setMsg({ ok: 'Account created! Now log in with the same email and password.' });
   };
 
   return (
@@ -54,7 +54,7 @@ export default function Auth() {
 
         {mode === 'register' && (
           <>
-            <Text style={st.lbl}>Aap kaun ho? (role)</Text>
+            <Text style={st.lbl}>Who are you? (role)</Text>
             <View style={st.roleGrid}>
               {ROLE_KEYS.map((k) => (
                 <Pressable key={k} onPress={() => setRole(k)}
@@ -64,8 +64,8 @@ export default function Auth() {
                 </Pressable>
               ))}
             </View>
-            <Field label="Poora naam" value={fullName} onChangeText={setFullName}
-              placeholder="Aapka naam" autoCapitalize="words" />
+            <Field label="Full name" value={fullName} onChangeText={setFullName}
+              placeholder="Your name" autoCapitalize="words" />
             <Field label="Mobile number" value={phone} onChangeText={setPhone}
               placeholder="+9198XXXXXXXX" keyboardType="phone-pad" />
           </>
@@ -83,8 +83,8 @@ export default function Auth() {
           loading={busy} style={{ marginTop: 4 }} />
 
         <Text style={st.note}>
-          📱 Patient ke liye "number se OTP login" Twilio setup ke baad on ho jayega.
-          Abhi sab roles email + password se chalein.
+          📱 "OTP login by mobile number" for patients turns on after Twilio setup.
+          For now, all roles sign in with email + password.
         </Text>
       </Card>
 

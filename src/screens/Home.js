@@ -35,7 +35,7 @@ export default function Home() {
             <View style={[st.band, { backgroundColor: '#138808' }]} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={st.brand}>भारत HIE Portal</Text>
+            <Text style={st.brand}>Bharat HIE Portal</Text>
             <Text style={st.hsub}>{ROLES[role]?.emoji} {ROLES[role]?.label} · {profile?.full_name || 'User'}</Text>
           </View>
           <Pressable onPress={signOut} style={st.logout}><Text style={st.logoutTxt}>Logout</Text></Pressable>
@@ -65,7 +65,7 @@ function NotificationsBar({ notif, unread }) {
         <Text style={{ color: C.primary, fontWeight: '700' }}>{open ? 'Hide' : 'Show'}</Text>
       </Pressable>
       {open && (
-        notif.data.length === 0 ? <Empty emoji="🔕" text="Abhi koi notification nahi." />
+        notif.data.length === 0 ? <Empty emoji="🔕" text="No notifications yet." />
         : notif.data.slice(0, 15).map((n) => (
           <Pressable key={n.id} onPress={() => { db.markNotifRead(n.id).then(notif.reload); }}
             style={[st.nItem, !n.read && st.nUnread]}>
@@ -104,7 +104,7 @@ function PhcDash({ profile, onChanged }) {
   const [msg, setMsg] = useState(null);
 
   const register = async () => {
-    if (!form.full_name.trim()) return setMsg({ e: 'Naam zaroori' });
+    if (!form.full_name.trim()) return setMsg({ e: 'Name is required' });
     const r = await db.createPatient({
       full_name: form.full_name.trim(), phone: form.phone.trim(),
       age: form.age ? parseInt(form.age) : null, village: form.village.trim(),
@@ -119,11 +119,11 @@ function PhcDash({ profile, onChanged }) {
     <View>
       <SectionTitle>➕ Register a patient</SectionTitle>
       <Card style={{ marginBottom: 14 }}>
-        <Field label="Naam" value={form.full_name} onChangeText={(v) => setForm({ ...form, full_name: v })} placeholder="Patient ka naam" autoCapitalize="words" />
+        <Field label="Name" value={form.full_name} onChangeText={(v) => setForm({ ...form, full_name: v })} placeholder="Patient's name" autoCapitalize="words" />
         <Field label="Mobile" value={form.phone} onChangeText={(v) => setForm({ ...form, phone: v })} placeholder="+9198XXXXXXXX" keyboardType="phone-pad" />
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          <View style={{ flex: 1 }}><Field label="Umar" value={form.age} onChangeText={(v) => setForm({ ...form, age: v })} placeholder="45" keyboardType="number-pad" /></View>
-          <View style={{ flex: 2 }}><Field label="Gaon / area" value={form.village} onChangeText={(v) => setForm({ ...form, village: v })} placeholder="Village" autoCapitalize="words" /></View>
+          <View style={{ flex: 1 }}><Field label="Age" value={form.age} onChangeText={(v) => setForm({ ...form, age: v })} placeholder="45" keyboardType="number-pad" /></View>
+          <View style={{ flex: 2 }}><Field label="Village / area" value={form.village} onChangeText={(v) => setForm({ ...form, village: v })} placeholder="Village" autoCapitalize="words" /></View>
         </View>
         {msg?.e ? <Text style={st.err}>⚠️ {msg.e}</Text> : null}
         {msg?.ok ? <Text style={st.ok}>✅ {msg.ok}</Text> : null}
@@ -131,7 +131,7 @@ function PhcDash({ profile, onChanged }) {
       </Card>
 
       <SectionTitle right={<Chip text={`${patients.data.length}`} />}>🧑‍🤝‍🧑 Patients</SectionTitle>
-      {patients.data.length === 0 ? <Card><Empty emoji="🧑" text="Abhi koi patient nahi. Upar se register karein." /></Card>
+      {patients.data.length === 0 ? <Card><Empty emoji="🧑" text="No patients yet. Register one above." /></Card>
         : patients.data.map((p) => (
           <Card key={p.id} style={{ marginBottom: 10 }}>
             <View style={st.rowBetween}>
@@ -179,8 +179,8 @@ function ScreeningForm({ patient, profile, onDone }) {
       </View>
       <Field label="ECG note" value={v.ecg_note} onChangeText={(x) => setV({ ...v, ecg_note: x })} placeholder="Normal / abnormal" autoCapitalize="sentences" />
       {msg ? <Text style={st.err}>⚠️ {msg}</Text> : null}
-      <Btn title="Submit screening → report" kind="green" onPress={save} loading={busy} />
-      <Text style={st.hint}>Red/elevated apne aap detect hoga aur doctor ko notification jayegi.</Text>
+      <Btn title="Submit screening → generate report" kind="green" onPress={save} loading={busy} />
+      <Text style={st.hint}>Red / elevated risk is detected automatically and the doctor is notified.</Text>
     </View>
   );
 }
@@ -201,7 +201,7 @@ function DoctorDash({ profile, onChanged }) {
   return (
     <View>
       <SectionTitle right={<Chip text={`${screenings.data.length}`} />}>🩺 Incoming screenings</SectionTitle>
-      {screenings.data.length === 0 ? <Card><Empty emoji="🩺" text="Abhi koi screening nahi aayi." /></Card>
+      {screenings.data.length === 0 ? <Card><Empty emoji="🩺" text="No screenings have come in yet." /></Card>
         : screenings.data.map((s) => (
           <Card key={s.id} style={{ marginBottom: 10 }}>
             <View style={st.rowBetween}>
@@ -242,7 +242,7 @@ function RxForm({ screening, profile, onDone }) {
   return (
     <View style={st.inner}>
       <Text style={st.innerTitle}>💊 Prescription</Text>
-      <Field label="Medicines (comma/line se)" value={meds} onChangeText={setMeds} placeholder="Amlodipine 5mg, Metformin 500mg" autoCapitalize="sentences" />
+      <Field label="Medicines (comma / line separated)" value={meds} onChangeText={setMeds} placeholder="Amlodipine 5mg, Metformin 500mg" autoCapitalize="sentences" />
       <Field label="Lab tests" value={labs} onChangeText={setLabs} placeholder="HbA1c, Lipid profile" autoCapitalize="sentences" />
       <Field label="Advice" value={advice} onChangeText={setAdvice} placeholder="Low salt, 30 min walk" autoCapitalize="sentences" />
       {msg ? <Text style={st.err}>⚠️ {msg}</Text> : null}
@@ -258,7 +258,7 @@ function PharmacyDash() {
   return (
     <View>
       <SectionTitle right={<Chip text={`${orders.data.length}`} />}>💊 Pharmacy orders</SectionTitle>
-      {orders.data.length === 0 ? <Card><Empty emoji="💊" text="Abhi koi order nahi." /></Card>
+      {orders.data.length === 0 ? <Card><Empty emoji="💊" text="No orders yet." /></Card>
         : orders.data.map((o) => (
           <Card key={o.id} style={{ marginBottom: 10 }}>
             <View style={st.rowBetween}>
@@ -283,7 +283,7 @@ function LabDash() {
   return (
     <View>
       <SectionTitle right={<Chip text={`${orders.data.length}`} />}>🧪 Lab orders</SectionTitle>
-      {orders.data.length === 0 ? <Card><Empty emoji="🧪" text="Abhi koi lab order nahi." /></Card>
+      {orders.data.length === 0 ? <Card><Empty emoji="🧪" text="No lab orders yet." /></Card>
         : orders.data.map((o) => (
           <Card key={o.id} style={{ marginBottom: 10 }}>
             <View style={st.rowBetween}>
@@ -308,7 +308,7 @@ function BpoDash() {
   return (
     <View>
       <SectionTitle right={<Chip text={`${refs.data.length}`} />}>📞 Red alerts & referrals</SectionTitle>
-      {refs.data.length === 0 ? <Card><Empty emoji="✅" text="Koi red alert nahi — sab theek." /></Card>
+      {refs.data.length === 0 ? <Card><Empty emoji="✅" text="No red alerts — all clear." /></Card>
         : refs.data.map((r) => (
           <Card key={r.id} style={{ marginBottom: 10, borderColor: r.status === 'open' ? C.red + '55' : C.line }}>
             <View style={st.rowBetween}>
@@ -325,7 +325,7 @@ function BpoDash() {
                 <Btn small title="Close" kind="green" onPress={() => mark(r.id, 'closed')} />
               </View>
             )}
-            <Text style={st.hint}>SMS/Call Twilio setup ke baad yahीं se seedhे ho jayenge.</Text>
+            <Text style={st.hint}>SMS / Call will be sent right from here after Twilio setup.</Text>
           </Card>
         ))}
     </View>
@@ -355,7 +355,7 @@ function StatsDash({ role }) {
           </View>
         ))}
       </View>
-      <Text style={st.hint}>Live counts aapke poore Bharat HIE network se. Panchayat→Country filter agle phase me.</Text>
+      <Text style={st.hint}>Live counts across your entire Bharat HIE network. Panchayat → Country filters are coming in the next phase.</Text>
     </View>
   );
 }
@@ -367,8 +367,8 @@ function PatientDash({ onChanged }) {
   if (me.loading) return <Card><Empty emoji="⏳" text="Loading..." /></Card>;
   if (!patient) return (
     <Card>
-      <SectionTitle>🧑 Mera health record</SectionTitle>
-      <Empty emoji="📋" text="Aapka record abhi link nahi hua. PHC/ASHA aapko usi mobile number se register karein jisse aap login hue — fir aapki reports yahान dikhengi." />
+      <SectionTitle>🧑 My health record</SectionTitle>
+      <Empty emoji="📋" text="Your record isn't linked yet. Ask your PHC / ASHA to register you with the same mobile number you logged in with — then your reports will appear here." />
     </Card>
   );
   return <PatientRecord patient={patient} onChanged={onChanged} />;
@@ -390,8 +390,8 @@ function PatientRecord({ patient, onChanged }) {
         <Text style={st.pMeta}>{patient.phone || ''} · {patient.village || ''} {patient.age ? `· ${patient.age}y` : ''}</Text>
       </Card>
 
-      <SectionTitle right={<Chip text={`${screenings.data.length}`} />}>🩺 Meri reports</SectionTitle>
-      {screenings.data.length === 0 ? <Card><Empty emoji="🩺" text="Abhi koi screening report nahi." /></Card>
+      <SectionTitle right={<Chip text={`${screenings.data.length}`} />}>🩺 My reports</SectionTitle>
+      {screenings.data.length === 0 ? <Card><Empty emoji="🩺" text="No screening reports yet." /></Card>
         : screenings.data.map((s) => (
           <Card key={s.id} style={{ marginBottom: 10 }}>
             <View style={st.rowBetween}>

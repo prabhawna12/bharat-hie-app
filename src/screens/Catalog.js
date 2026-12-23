@@ -30,7 +30,7 @@ export function CatalogSection({ onPick }) {
       {query ? <Text style={styles.resultLine}>{total} {total === 1 ? 'service' : 'services'} match “{query}”</Text> : null}
 
       {tiers.length === 0 ? (
-        <Text style={styles.empty}>Koi service nahi mili “{query}”. Dusra shabd try karein.</Text>
+        <Text style={styles.empty}>No services match “{query}”. Try another word.</Text>
       ) : tiers.map((tier) => (
         <View key={tier.key} style={[styles.tier, { backgroundColor: tier.tint, borderColor: tier.color + '33' }]}>
           <View style={styles.tierHead}>

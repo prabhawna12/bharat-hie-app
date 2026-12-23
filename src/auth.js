@@ -5,12 +5,12 @@ const AuthCtx = createContext(null);
 export const useAuth = () => useContext(AuthCtx);
 
 export const ROLES = {
-  patient:       { label: 'Patient / User', emoji: '🧑', desc: 'Apni screening reports, vitals, consultation' },
-  asha:          { label: 'ASHA Worker',    emoji: '🧕', desc: 'User register karein + PHC le jayein' },
+  patient:       { label: 'Patient / User', emoji: '🧑', desc: 'Your screening reports, vitals, consultations' },
+  asha:          { label: 'ASHA Worker',    emoji: '🧕', desc: 'Register users + take them to the PHC' },
   phc:           { label: 'PHC / AAM Centre', emoji: '🏥', desc: 'User registration + screening' },
   doctor:        { label: 'Doctor',         emoji: '🩺', desc: 'Screenings, consultation, prescription' },
-  pharmacy:      { label: 'Pharmacy',       emoji: '💊', desc: 'Prescription orders fulfil karein' },
-  lab:           { label: 'Pathology Lab',  emoji: '🧪', desc: 'Lab test orders process karein' },
+  pharmacy:      { label: 'Pharmacy',       emoji: '💊', desc: 'Fulfil prescription orders' },
+  lab:           { label: 'Pathology Lab',  emoji: '🧪', desc: 'Process lab test orders' },
   bpo:           { label: 'BPO / KPO',      emoji: '📞', desc: 'Red alerts + referrals follow-up' },
   dist_hospital: { label: 'District Hospital', emoji: '🏨', desc: 'HMIS + referrals' },
   gov:           { label: 'Government',     emoji: '🏛️', desc: 'Panchayat→Country dashboards' },

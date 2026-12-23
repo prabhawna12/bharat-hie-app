@@ -25,11 +25,11 @@ function Root() {
   useEffect(() => { setupDailyNotifications().catch(() => {}); }, []);
 
   if (!backendReady) {
-    return <Splash text="Backend config missing — src/config.js me Supabase URL + key daalein." />;
+    return <Splash text="Backend config missing — add your Supabase URL + key in src/config.js." />;
   }
   if (loading) return <Splash />;
   if (!session) return <Auth />;
-  if (!profile) return <Splash text="Profile load ho raha hai..." />;
+  if (!profile) return <Splash text="Loading your profile…" />;
   return <Home />;
 }
 
