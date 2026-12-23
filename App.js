@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
   SafeAreaView, View, Text, TextInput, ScrollView, Pressable,
   StyleSheet, useWindowDimensions, Platform,
@@ -8,11 +8,22 @@ import {
   buildCatalogue, emojiFor, tierOfGroup, STATUS, GROUPS,
   TOTAL_SERVICES, LIVE_COUNT,
 } from './src/services';
+import { setupDailyNotifications } from './src/notifications';
 
 export default function App() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
+  const [notif, setNotif] = useState(null);
   const { width } = useWindowDimensions();
+
+  // Schedule 5 health & lifestyle tips a day (refreshed each time the app opens)
+  useEffect(() => {
+    let alive = true;
+    setupDailyNotifications()
+      .then((r) => { if (alive) setNotif(r); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const { tiers, total } = useMemo(() => buildCatalogue(query), [query]);
 
@@ -48,6 +59,9 @@ export default function App() {
                 />
               ))
             )}
+            {notif && notif.ok ? (
+              <Text style={styles.notifLine}>🔔 5 health & lifestyle tips a day are on</Text>
+            ) : null}
             <Text style={styles.footer}>
               Bharat HIE · {TOTAL_SERVICES} connected services · {LIVE_COUNT} live
             </Text>
@@ -269,7 +283,8 @@ const styles = StyleSheet.create({
   statusTxt: { fontSize: 10.5, fontWeight: '700' },
 
   empty: { fontSize: 14, color: '#51607A', padding: 24, textAlign: 'center', lineHeight: 20 },
-  footer: { fontSize: 12, color: '#8A94A6', textAlign: 'center', marginTop: 22 },
+  notifLine: { fontSize: 12.5, color: '#0D6B3A', textAlign: 'center', marginTop: 22, fontWeight: '600' },
+  footer: { fontSize: 12, color: '#8A94A6', textAlign: 'center', marginTop: 8 },
 
   // detail
   overlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(11,37,69,0.35)', alignItems: 'center', justifyContent: 'flex-end' },

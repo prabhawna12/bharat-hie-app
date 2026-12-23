@@ -25,7 +25,8 @@
       "name": "Bharat HIE — Services"
     },
     "plugins": [
-      "expo-asset"
+      "expo-asset",
+      "expo-notifications"
     ],
     "extra": {
       "eas": {
