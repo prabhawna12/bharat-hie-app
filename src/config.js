@@ -7,8 +7,8 @@
 // Leave them blank to run the app in "preview / demo" mode.
 // ============================================================
 
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://hphkkxfjsyujffkibkiu.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_R4xhMIugFvREAs01UFTFRg_AmQa8euQ';
 
 export const BACKEND_READY =
   SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 20;
