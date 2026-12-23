@@ -1,0 +1,32 @@
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# native
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# macOS
+.DS_Store
+
+# env / logs
+.env*.local
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+
+# local tooling
+tools/
+.serve/
+npm-install.log
+*.log

@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Bharat HIE",
+    "slug": "bharat-hie-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4F7FB",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "experiments": {
+      "baseUrl": "/bharat-hie-app"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bharathie.catalog"
+    },
+    "android": {
+      "package": "com.bharathie.catalog"
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "Bharat HIE — Services"
+    },
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "bharat-hie-app",
+  "version": "1.0.0",
+  "description": "Bharat HIE — services catalogue, a React Native (Expo) app for the 111 connected health services",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "export:web": "expo export --platform web --output-dir dist",
+    "extract": "node scripts/extract-services.js ../../../index.html src/services.json"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~4.0.1",
+    "expo": "~52.0.0",
+    "expo-asset": "~11.0.5",
+    "expo-status-bar": "~2.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-native": "0.76.5",
+    "react-native-web": "~0.19.13"
+  },
+  "private": true
+}
